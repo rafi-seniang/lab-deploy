@@ -44,6 +44,9 @@
 
 	# Lens (multimodal vector search API and photographs)
 	handle_path /lens/api/* {
+		# A photograph never changes once stored, so browsers and Cloudflare may keep it for a year
+		@photographs path /images/*
+		header @photographs >Cache-Control "public, max-age=31536000, immutable"
 		reverse_proxy lens-api:8030
 	}
 
